@@ -1,0 +1,109 @@
+.tictactoe-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 80vh;
+  position: relative;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.status {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+  color: #ccc;
+  min-height: 2rem;
+}
+
+.winner-text {
+  color: var(--color-primary);
+  font-weight: bold;
+  text-shadow: 0 0 10px rgba(100, 108, 255, 0.5);
+}
+
+.controls-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.reset-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: #aaa;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: white;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  grid-template-rows: repeat(3, 100px);
+  gap: 8px;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 8px;
+  border-radius: 12px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+.square {
+  background-color: rgba(30, 30, 30, 0.9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+
+.square.clickable {
+  cursor: pointer;
+}
+
+.x-marker {
+  color: #ff4d4d;
+  text-shadow: 0 0 10px rgba(255, 77, 77, 0.4);
+}
+
+.o-marker {
+  color: #4dffff;
+  text-shadow: 0 0 10px rgba(77, 255, 255, 0.4);
+}
+
+.winner-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.85);
+  padding: 3rem;
+  border-radius: 20px;
+  text-align: center;
+  border: 1px solid var(--color-primary);
+  box-shadow: 0 0 50px rgba(100, 108, 255, 0.3);
+  z-index: 10;
+}
+
+.winner-overlay h2 {
+  font-size: 3rem;
+  color: white;
+  margin-bottom: 2rem;
+}

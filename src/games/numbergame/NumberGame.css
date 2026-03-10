@@ -1,0 +1,111 @@
+.numbergame-container {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.game-header p {
+  color: #ccc;
+  margin-bottom: 2rem;
+}
+
+.input-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  background: rgba(0,0,0,0.2);
+  border-radius: 12px;
+}
+
+.number-input {
+  font-size: 2rem;
+  padding: 0.5rem;
+  width: 120px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+.number-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.submit-btn {
+  font-size: 1.2rem;
+  padding: 0.8rem 2rem;
+}
+
+.error-text {
+  color: #ff6b6b;
+  margin: 0;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  margin-bottom: 2rem;
+}
+
+.choice-box {
+  background: rgba(255, 107, 107, 0.1);
+  padding: 1.5rem 3rem;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 107, 107, 0.3);
+}
+
+.ai-choice-box {
+  background: rgba(77, 171, 247, 0.1);
+  border-color: rgba(77, 171, 247, 0.3);
+}
+
+.big-number {
+  font-size: 4rem;
+  font-weight: bold;
+  color: white;
+}
+
+.math-breakdown {
+  font-size: 1.2rem;
+  color: #aaa;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background: rgba(0,0,0,0.2);
+  border-radius: 8px;
+}
+
+.payoffs {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.payoff-box {
+  flex: 1;
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.you-payoff {
+  background: rgba(255, 107, 107, 0.2);
+}
+
+.ai-payoff {
+  background: rgba(77, 171, 247, 0.2);
+}
+
+.payoff-box strong {
+  font-size: 3rem;
+  margin-top: 0.5rem;
+}

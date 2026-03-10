@@ -1,0 +1,91 @@
+.checkers-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.checkers-board {
+  display: flex;
+  flex-direction: column;
+  background: #444;
+  border: 8px solid #5d4037;
+  border-radius: 4px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.checkers-row {
+  display: flex;
+}
+
+.checkers-cell {
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.checkers-cell.light {
+  background: #eecfa1;
+}
+
+.checkers-cell.dark {
+  background: #8b4513;
+}
+
+.checkers-cell.valid-move {
+  background: #a0522d; /* Highlight shade */
+  cursor: pointer;
+}
+
+.move-dot {
+  width: 15px;
+  height: 15px;
+  background: rgba(0, 255, 0, 0.5);
+  border-radius: 50%;
+  position: absolute;
+  z-index: 5;
+  box-shadow: 0 0 5px #0f0;
+}
+
+.checker-piece {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 -4px 4px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.1s;
+}
+
+.checker-piece.black {
+  background: #333;
+  border: 2px solid #555;
+}
+
+.checker-piece.red {
+  background: #d32f2f;
+  border: 2px solid #ff6b6b;
+}
+
+.checker-piece.selected {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px yellow;
+  z-index: 20;
+}
+
+/* Status Colors */
+.status-black {
+  color: #aaa;
+  border-bottom: 2px solid #555;
+}
+
+.status-red {
+  color: #ff6b6b;
+  border-bottom: 2px solid #d32f2f;
+}

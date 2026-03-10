@@ -1,0 +1,140 @@
+.analyse-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.intro-text {
+  color: #ccc;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.analyzer-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-secondary);
+}
+
+.input-group {
+  margin-bottom: 2rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.input-row {
+  display: flex;
+  gap: 1rem;
+}
+
+.input-row input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #555;
+  background: rgba(0, 0, 0, 0.2);
+  color: white;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.result-area {
+  animation: fadeIn 0.3s;
+}
+
+.status-banner {
+  padding: 1rem;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-banner.win {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+  border: 1px solid #4ade80;
+}
+
+.status-banner.lose {
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+  border: 1px solid #f87171;
+}
+
+.stat-box {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.stat-box .value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: white;
+}
+
+.stat-box .binary {
+  font-family: 'Courier New', monospace;
+  color: #aaa;
+}
+
+.winning-moves ul {
+  list-style: none;
+  padding: 0;
+}
+
+.winning-moves li {
+  background: rgba(74, 222, 128, 0.1);
+  padding: 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  border-left: 3px solid #4ade80;
+}
+
+.binary-stack {
+  display: inline-block;
+  background: #222;
+  padding: 1rem;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+}
+
+.binary-row {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 0.2rem;
+}
+
+.binary-row.sum-row {
+  border-top: 1px solid #555;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+  color: var(--color-secondary);
+  font-weight: bold;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

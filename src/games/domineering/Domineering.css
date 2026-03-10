@@ -1,0 +1,45 @@
+.domineering-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.domineering-board {
+  display: grid;
+  gap: 4px;
+  background: rgba(0,0,0,0.2);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.dom-cell {
+  background: #333;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dom-cell.occupied {
+  background: #555; /* Generic occupied */
+  cursor: default;
+}
+
+/* We need distinct colors. Logic update required. */
+/* Assuming I'll fix logic to pass ownership class */
+.dom-cell.occupied.L { background: #646cff; }
+.dom-cell.occupied.R { background: #ff4d4d; }
+
+.dom-cell.preview {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Specific preview colors */
+.status-l ~ .domineering-board .dom-cell.preview {
+  background: rgba(100, 108, 255, 0.5);
+}
+
+.status-r ~ .domineering-board .dom-cell.preview {
+  background: rgba(255, 77, 77, 0.5);
+}

@@ -1,0 +1,65 @@
+E:\Extra\Game Theory\src\components\game\GameHistory.jsx
+  L1: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\components\game\GameTree.jsx
+  L1: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+  L4: 'onMoveHover' is defined but never used.
+
+E:\Extra\Game Theory\src\components\game\MatrixGame.jsx
+  L12: Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  10 |   const handlePlay = (choiceIndex) => {
+  11 |     // Basic AI string picking a random strategy
+> 12 |     const oppChoice = Math.floor(Math.random() * strategies.length);
+     |                                  ^^^^^^^^^^^^^ Cannot call impure function
+  13 |     setPlayerChoice(choiceIndex);
+  14 |     setOpponentChoice(oppChoice);
+  15 |     setResult(payoffMatrix[choiceIndex][oppChoice]);
+
+E:\Extra\Game Theory\src\components\game\analysisUtils.js
+  L76: 'isMaximizing' is defined but never used.
+
+E:\Extra\Game Theory\src\components\learn\LearnGameTree.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\bricks\Bricks.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\bricks\bricksLogic.js
+  L47: 'nextVal1' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\checkers\Checkers.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\chomp\Chomp.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\chop\Chop.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+  L18: 'handleMouseEnter' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+  L18: 'r' is defined but never used.
+  L18: 'c' is defined but never used.
+  L121: 'isWillCut' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\cutcake\CutCake.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\domineering\Domineering.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\hex\Hex.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\nim\Nim.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\games\tictactoe\TicTacToe.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\pages\Home.jsx
+  L1: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.
+
+E:\Extra\Game Theory\src\pages\Learn.jsx
+  L2: 'motion' is defined but never used. Allowed unused vars must match /^[A-Z_]/u.

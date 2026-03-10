@@ -1,0 +1,56 @@
+.chomp-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.chocolate-board {
+  display: flex;
+  flex-direction: column-reverse; /* Row 0 at bottom -> Poison at Bottom Left */
+  gap: 4px;
+  background: rgba(0,0,0,0.2);
+  padding: 10px;
+  border-radius: 8px;
+  margin: 2rem 0;
+}
+
+.chocolate-row {
+  display: flex;
+  gap: 4px;
+}
+
+.chocolate-cell {
+  width: 60px;
+  height: 60px;
+  background: #5d4037; /* Chocolate Brown */
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  box-shadow: inset 2px 2px 5px rgba(255,255,255,0.1), 2px 2px 4px rgba(0,0,0,0.3);
+  transition: all 0.2s;
+}
+
+.cell-placeholder {
+  width: 60px;
+  height: 60px;
+  opacity: 0; /* Invisible but takes space */
+}
+
+.chocolate-cell.poison {
+  background: #3e2723; /* Darker Brown */
+  border: 1px solid #ff4d4d;
+}
+
+.chocolate-cell:hover {
+  filter: brightness(1.1);
+}
+
+.chocolate-cell.will-eat {
+  opacity: 0.5;
+  transform: scale(0.9);
+  background: #8d6e63; /* Faded chocolate */
+}

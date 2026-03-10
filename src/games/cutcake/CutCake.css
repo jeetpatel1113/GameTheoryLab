@@ -1,0 +1,103 @@
+.cutcake-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.cake-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.cake-piece {
+  background: rgba(255, 255, 255, 0.05); /* Cake color? Maybe yellowish? */
+  background: radial-gradient(circle, #fef9c3, #fde047); /* Lemon Cake */
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  position: relative;
+  /* Ensure handles sit on top */
+}
+
+.piece-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.split-handle {
+  position: absolute;
+  background: rgba(0,0,0,0);
+  cursor: pointer;
+  transition: all 0.2s;
+  z-index: 10;
+}
+
+.split-handle.vertical {
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  margin-left: -10px; /* Center on line */
+}
+
+.split-handle.horizontal {
+  left: 0;
+  right: 0;
+  height: 20px;
+  margin-top: -10px; /* Center on line */
+}
+
+/* Hover States */
+.split-handle.vertical:hover, .split-handle.vertical.hovered {
+  background: rgba(100, 108, 255, 0.2); /* Blue for Vertical (L) */
+  box-shadow: 0 0 5px #646cff;
+  width: 6px;
+  margin-left: -3px;
+}
+
+.split-handle.horizontal:hover, .split-handle.horizontal.hovered {
+  background: rgba(255, 77, 77, 0.2); /* Red for Horizontal (R) */
+  box-shadow: 0 0 5px #ff4d4d;
+  height: 6px;
+  margin-top: -3px;
+}
+
+.cut-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.split-handle.vertical .cut-dot {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.split-handle.horizontal .cut-dot {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.split-handle:hover .cut-dot {
+  background: white;
+  width: 6px;
+  height: 6px;
+  box-shadow: 0 0 4px white;
+}
+
+.guide-text {
+  font-size: 1.5rem;
+  margin: 1rem 0;
+  font-weight: bold;
+}

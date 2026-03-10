@@ -1,0 +1,180 @@
+.matrix-game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 2rem;
+  position: relative;
+  width: 100%;
+}
+
+.matrix-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  grid-template-rows: 40px 1fr;
+  margin-bottom: 2rem;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.matrix-label {
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.colin-label {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.rose-label {
+  grid-column: 1;
+  grid-row: 2;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.matrix-grid {
+  grid-column: 2;
+  grid-row: 2;
+  display: grid;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px;
+  border-radius: 8px;
+}
+
+.matrix-cell {
+  background: var(--bg-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  min-width: 120px;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.header-cell {
+  background: rgba(255, 255, 255, 0.05);
+  font-weight: bold;
+}
+
+.row-header {
+  justify-content: flex-end;
+  border-right: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.col-header {
+  justify-content: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.empty {
+  background: transparent;
+}
+
+.data-cell {
+  font-size: 1.5rem;
+  font-family: monospace;
+  transition: all 0.3s;
+}
+
+.p1-score {
+  color: #ff6b6b; /* Rose/P1 color */
+  font-weight: bold;
+}
+
+.p2-score {
+  color: #4dabf7; /* Colin/P2 color */
+  font-weight: bold;
+}
+
+.score-divider {
+  margin: 0 8px;
+  color: #666;
+}
+
+.data-cell.selected-outcome {
+  background: rgba(255, 215, 0, 0.2);
+  border: 2px solid gold;
+  transform: scale(1.05);
+  z-index: 2;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.data-cell.potential-outcome {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.actions-panel {
+  width: 100%;
+  text-align: center;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+}
+
+.strategy-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.result-display {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.payoffs {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.payoff-box {
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.you-payoff {
+  background: rgba(255, 107, 107, 0.1);
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.you-payoff strong {
+  color: #ff6b6b;
+  font-size: 2rem;
+}
+
+.ai-payoff {
+  background: rgba(77, 171, 247, 0.1);
+  border: 1px solid rgba(77, 171, 247, 0.3);
+}
+
+.ai-payoff strong {
+  color: #4dabf7;
+  font-size: 2rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

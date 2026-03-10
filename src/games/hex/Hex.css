@@ -1,0 +1,89 @@
+.hex-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.hex-board-wrapper {
+  margin: 2rem 0;
+  overflow: auto;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.hex-cell {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hex-cell.hex-empty:hover {
+  fill: rgba(255, 255, 255, 0.15);
+  stroke: rgba(255, 255, 255, 0.5);
+}
+
+.hex-cell.hex-l {
+  fill: #646cff; /* Blue */
+  stroke: #8888ff;
+  filter: drop-shadow(0 0 5px #646cff);
+}
+
+.hex-cell.hex-r {
+  fill: #ff4d4d; /* Red */
+  stroke: #ff8888;
+  filter: drop-shadow(0 0 5px #ff4d4d);
+}
+
+.hex-coords {
+  font-size: 8px;
+  fill: rgba(255, 255, 255, 0.3);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.game-instructions {
+  display: flex;
+  gap: 2rem;
+  font-size: 1.1rem;
+  background: rgba(0,0,0,0.3);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+}
+
+.text-l { color: #646cff; font-weight: bold; }
+.text-r { color: #ff4d4d; font-weight: bold; }
+
+.status-l { color: #646cff; }
+.status-r { color: #ff4d4d; }
+
+.size-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.size-btn {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: #888;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.size-btn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.size-btn:hover:not(.active) {
+  background: rgba(255,255,255,0.2);
+  color: white;
+}

@@ -1,0 +1,91 @@
+.game-tree-container {
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: 'Courier New', monospace;
+  margin-top: 2rem;
+}
+
+.game-tree-container h3 {
+  margin-top: 0;
+  color: var(--color-primary);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  padding-bottom: 0.5rem;
+}
+
+.current-state-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.state-value {
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 0.2rem 0.8rem;
+  border-radius: 4px;
+}
+
+.value-\+- {
+  color: #8888ff; /* Left Wins - Blue-ish */
+  background: rgba(100, 108, 255, 0.2);
+}
+
+.value--\+ {
+  color: #ff8888; /* Right Wins - Red-ish */
+  background: rgba(255, 77, 77, 0.2);
+}
+
+.value-00 {
+  color: #aaa;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.state-meaning {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.moves-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.tree-node {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+  color: white;
+  transition: all 0.2s;
+}
+
+.tree-node:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+.node-move {
+  font-weight: bold;
+  margin-bottom: 0.2rem;
+}
+
+.node-value {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.tree-node.winning-move {
+  border-color: #4dff4d; /* Highlight winning moves in green border */
+  box-shadow: 0 0 10px rgba(77, 255, 77, 0.2);
+}

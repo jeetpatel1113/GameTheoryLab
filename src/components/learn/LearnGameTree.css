@@ -1,0 +1,114 @@
+.learn-tree-demo {
+  background: rgba(0,0,0,0.3);
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  margin-top: 1rem;
+}
+
+.tree-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.tree-node-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-left: 20px;
+}
+
+/* Vertical Line */
+.tree-node-container::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #555;
+  display: none; /* Only show for children */
+}
+
+/* Horizontal Line */
+.tree-node-container::after {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: 20px;
+  width: 15px;
+  height: 2px;
+  background: #555;
+  display: none;
+}
+
+.tree-children .tree-node-container::before,
+.tree-children .tree-node-container::after {
+  display: block;
+}
+
+.tree-children .tree-node-container:last-child::before {
+  bottom: auto;
+  height: 20px; /* Stop vertical line at last child connector */
+}
+
+.tree-node {
+  background: #333;
+  padding: 10px 15px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  border: 1px solid #555;
+  width: fit-content;
+  transition: all 0.2s;
+  z-index: 2;
+}
+
+.tree-node:hover {
+  background: #444;
+}
+
+.tree-node.winning-move {
+  border-color: #fde047; /* Gold highlight for winning move */
+  box-shadow: 0 0 10px rgba(253, 224, 71, 0.2);
+}
+
+.badge {
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: #000;
+}
+
+.badge.P {
+  background: #f87171; /* Red */
+}
+
+.badge.N {
+  background: #4ade80; /* Green */
+}
+
+.tree-children {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tree-legend {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}

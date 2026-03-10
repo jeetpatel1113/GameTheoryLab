@@ -1,0 +1,102 @@
+.game-preview {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgba(0,0,0,0.4);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 150px;
+  max-height: 150px;
+}
+
+/* Animations Trigger on Hover of Parent Card */
+.game-card:hover .brick.b6 { animation: fadeOut 1s infinite alternate; }
+.game-card:hover .brick.b5 { animation: fadeOut 1s 0.2s infinite alternate; }
+
+.game-card:hover .chop-rect { animation: chopScale 1.5s infinite; transform-origin: top left; }
+
+.game-card:hover .bite-piece { animation: bite 2s infinite; }
+
+.game-card:hover .ttt-x { animation: drawPath 1s infinite; stroke-dasharray: 20; }
+.game-card:hover .ttt-o { animation: fadeIn 1s infinite alternate; }
+
+.game-card:hover .cut-line { animation: drawPath 1.5s infinite; stroke-dasharray: 50; stroke-dashoffset: 50; }
+
+.game-card:hover .dom-v { animation: scaleIn 1s infinite alternate; transform-origin: center; }
+.game-card:hover .dom-h { animation: scaleIn 1s 0.5s infinite alternate; transform-origin: center; }
+
+.game-card:hover .nim-token {
+  animation: pulse 2s infinite ease-in-out;
+}
+
+.t1 { animation-delay: 0s; }
+.t2 { animation-delay: 0.2s; }
+.t3 { animation-delay: 0.4s; }
+.t4 { animation-delay: 0.6s; }
+.t5 { animation-delay: 0.8s; }
+.t6 { animation-delay: 1.0s; }
+
+/* Rules for Lucide Icons */
+.play-icon {
+  width: 64px;
+  height: 64px;
+  stroke-width: 1.5;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.game-card:hover .play-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.game-card:hover .checker-piece { animation: jump 1.5s infinite; }
+
+@keyframes fadeOut {
+  to { opacity: 0; transform: translateY(-5px); }
+}
+
+@keyframes drawCut {
+  0% { stroke-dashoffset: 200; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes chopScale {
+  0% { transform: scale(1); width: 50px; }
+  50% { width: 30px; }
+  100% { width: 50px; }
+}
+
+@keyframes bite {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; } /* Actually hiding the bite shows the chomp.. inverse */
+}
+
+/* Better chomp: The SQUARE disappears */
+.game-card:hover .bite-piece { opacity: 0; transition: opacity 0.2s; }
+/* Wait, bite-piece IS the piece being removed? 
+   If opacity 0.5 initially (ghost), then make it disappear to show empty?
+   Or make it solid then transparent.
+*/
+
+@keyframes drawPath {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes jump {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -20px); }
+  100% { transform: translate(40px, -40px); opacity: 0; }
+}
