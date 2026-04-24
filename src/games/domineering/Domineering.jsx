@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, History as HistoryIcon, Settings } from 'lucide-react';
-import GameHistory from '../../components/game/GameHistory';
+import AnalysisDrawer from '../../components/game/AnalysisDrawer';
 import { useDomineeringGame } from './domineeringLogic';
 import './Domineering.css';
 
@@ -30,7 +30,7 @@ const Domineering = () => {
           <button onClick={() => setIsConfiguring(!isConfiguring)} className="reset-btn" title="Settings">
             <Settings size={20} />
           </button>
-          <button onClick={() => setShowHistory(true)} className="reset-btn" title="History">
+          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View Analysis">
             <HistoryIcon size={20} />
           </button>
           <button onClick={resetGame} className="reset-btn" title="Reset">
@@ -39,7 +39,13 @@ const Domineering = () => {
         </div>
       </div>
 
-      <GameHistory isOpen={showHistory} onClose={() => setShowHistory(false)} history={history} />
+      <AnalysisDrawer 
+        isOpen={showHistory} 
+        onClose={() => setShowHistory(false)} 
+        history={history} 
+        currentValue={undefined}
+        moves={[]}
+      />
 
       {isConfiguring && (
           <div className="config-panel">

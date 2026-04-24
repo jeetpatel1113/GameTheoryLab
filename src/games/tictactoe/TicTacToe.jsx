@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, History as HistoryIcon } from 'lucide-react';
-import GameHistory from '../../components/game/GameHistory';
-import GameTree from '../../components/game/GameTree';
+import AnalysisDrawer from '../../components/game/AnalysisDrawer';
 import { evaluateTicTacToeState, analyzeTicTacToe } from '../../components/game/analysisUtils';
 import './TicTacToe.css';
 
@@ -70,8 +69,8 @@ const TicTacToe = () => {
         <h1>Tic Tac Toe</h1>
         <div className={`status ${winner ? 'winner-text' : ''}`}>{status}</div>
         <div className="controls-row">
-          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View History">
-            <HistoryIcon size={20} /> History
+          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View Analysis">
+            <HistoryIcon size={20} /> Analyze
           </button>
           <button onClick={resetGame} className="reset-btn" aria-label="Reset Game">
             <RotateCcw size={20} /> Reset
@@ -79,10 +78,12 @@ const TicTacToe = () => {
         </div>
       </div>
 
-      <GameHistory 
+      <AnalysisDrawer 
         isOpen={showHistory} 
         onClose={() => setShowHistory(false)} 
         history={history} 
+        currentValue={currentStateValue}
+        moves={nextMoves}
       />
 
       <div className="board">
@@ -122,10 +123,7 @@ const TicTacToe = () => {
         </motion.div>
       )}
       
-      <GameTree 
-        currentValue={currentStateValue}
-        moves={nextMoves}
-      />
+
     </div>
   );
 };

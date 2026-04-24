@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, History as HistoryIcon, Crown } from 'lucide-react';
-import GameHistory from '../../components/game/GameHistory';
+import AnalysisDrawer from '../../components/game/AnalysisDrawer';
 import { useCheckersGame } from './checkersLogic';
 import './Checkers.css';
 
@@ -23,7 +23,7 @@ const Checkers = () => {
             : `Turn: ${turn === 'B' ? 'Black' : 'Red'}`}
         </div>
         <div className="controls-row">
-          <button onClick={() => setShowHistory(true)} className="reset-btn" title="History">
+          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View Analysis">
             <HistoryIcon size={20} />
           </button>
           <button onClick={resetGame} className="reset-btn" title="Reset">
@@ -32,7 +32,13 @@ const Checkers = () => {
         </div>
       </div>
 
-      <GameHistory isOpen={showHistory} onClose={() => setShowHistory(false)} history={history} />
+      <AnalysisDrawer 
+        isOpen={showHistory} 
+        onClose={() => setShowHistory(false)} 
+        history={history} 
+        currentValue={undefined}
+        moves={[]}
+      />
 
       <div className="checkers-board">
           {board.map((row, r) => (

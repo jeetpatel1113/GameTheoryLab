@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, History as HistoryIcon, Settings } from 'lucide-react';
-import GameHistory from '../../components/game/GameHistory';
+import AnalysisDrawer from '../../components/game/AnalysisDrawer';
 import { useCutCakeGame } from './cutCakeLogic';
 import './CutCake.css';
 
@@ -23,7 +23,7 @@ const CutCakeBoard = ({ width, height, onReset }) => {
           <button onClick={() => onReset(true)} className="reset-btn" title="Settings">
             <Settings size={20} />
           </button>
-          <button onClick={() => setShowHistory(true)} className="reset-btn" title="History">
+          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View Analysis">
             <HistoryIcon size={20} />
           </button>
           <button onClick={resetGame} className="reset-btn" title="Reset">
@@ -32,7 +32,13 @@ const CutCakeBoard = ({ width, height, onReset }) => {
         </div>
       </div>
 
-      <GameHistory isOpen={showHistory} onClose={() => setShowHistory(false)} history={history} />
+      <AnalysisDrawer 
+        isOpen={showHistory} 
+        onClose={() => setShowHistory(false)} 
+        history={history} 
+        currentValue={undefined}
+        moves={[]}
+      />
 
       {/* Visual Guide */}
       <div className="guide-text">

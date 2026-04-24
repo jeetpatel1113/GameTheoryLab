@@ -1,7 +1,7 @@
 import { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { RotateCcw, History as HistoryIcon, Settings } from 'lucide-react';
-import GameHistory from '../../components/game/GameHistory';
+import AnalysisDrawer from '../../components/game/AnalysisDrawer';
 import { useHexGame } from './hexLogic';
 import './Hex.css';
 
@@ -82,7 +82,7 @@ const Hex = () => {
                </button>
              ))}
           </div>
-          <button onClick={() => setShowHistory(true)} className="reset-btn" title="History">
+          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View Analysis">
             <HistoryIcon size={20} />
           </button>
           <button onClick={resetGame} className="reset-btn" title="Reset">
@@ -91,10 +91,12 @@ const Hex = () => {
         </div>
       </div>
 
-      <GameHistory 
+      <AnalysisDrawer 
         isOpen={showHistory} 
         onClose={() => setShowHistory(false)} 
         history={history} 
+        currentValue={undefined}
+        moves={[]}
       />
 
       <div className="hex-board-wrapper">

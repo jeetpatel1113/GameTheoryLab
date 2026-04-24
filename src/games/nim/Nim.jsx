@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, Settings, Plus, Minus, History as HistoryIcon } from 'lucide-react';
-import GameHistory from '../../components/game/GameHistory';
-import GameTree from '../../components/game/GameTree';
+import AnalysisDrawer from '../../components/game/AnalysisDrawer';
 import { analyzeNim } from '../../components/game/analysisUtils';
 import './Nim.css';
 
@@ -135,7 +134,7 @@ const Nim = () => {
         )}
         
         <div className="header-controls">
-          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View History">
+          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View Analysis">
             <HistoryIcon size={20} />
           </button>
           <button onClick={() => setIsConfiguring(!isConfiguring)} className="reset-btn" title="Configure Game">
@@ -147,10 +146,12 @@ const Nim = () => {
         </div>
       </div>
 
-      <GameHistory 
+      <AnalysisDrawer 
         isOpen={showHistory} 
         onClose={() => setShowHistory(false)} 
         history={history} 
+        currentValue={currentValue}
+        moves={moves}
       />
 
       {isConfiguring ? (
@@ -221,10 +222,7 @@ const Nim = () => {
             </button>
           </div>
           
-          <GameTree 
-            currentValue={currentValue}
-            moves={moves}
-          />
+
         </>
       )}
     </div>

@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { RotateCcw, History as HistoryIcon, Settings } from 'lucide-react';
-import GameHistory from '../../components/game/GameHistory';
-import GameTree from '../../components/game/GameTree';
+import AnalysisDrawer from '../../components/game/AnalysisDrawer';
 import { useBricksGame } from './bricksLogic';
 import './Bricks.css';
 
@@ -34,7 +33,7 @@ const Bricks = () => {
           <button onClick={() => setIsConfiguring(!isConfiguring)} className="reset-btn" title="Settings">
             <Settings size={20} />
           </button>
-          <button onClick={() => setShowHistory(true)} className="reset-btn" title="History">
+          <button onClick={() => setShowHistory(true)} className="reset-btn" title="View Analysis">
             <HistoryIcon size={20} />
           </button>
           <button onClick={resetGame} className="reset-btn" title="Reset">
@@ -43,7 +42,13 @@ const Bricks = () => {
         </div>
       </div>
 
-      <GameHistory isOpen={showHistory} onClose={() => setShowHistory(false)} history={history} />
+      <AnalysisDrawer 
+        isOpen={showHistory} 
+        onClose={() => setShowHistory(false)} 
+        history={history} 
+        currentValue={analysis.currentValue}
+        moves={analysis.moves}
+      />
 
       {isConfiguring && (
           <div className="config-panel">
@@ -90,7 +95,7 @@ const Bricks = () => {
           </button>
       </div>
 
-      <GameTree currentValue={analysis.currentValue} moves={analysis.moves} />
+
       
       <div className="game-instructions">
         <p>Take 1 or 2 bricks. The player to take the last brick wins!</p>
