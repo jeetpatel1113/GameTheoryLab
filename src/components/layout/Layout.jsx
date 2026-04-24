@@ -7,7 +7,13 @@ const Layout = () => {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    window.scrollTo(0, 0);
+    // Timeout ensures DOM has painted the new route before scrolling
+    setTimeout(() => {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      // Also try scrolling document body and documentElement just in case
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
+    }, 0);
   }, [pathname]);
 
   return (
